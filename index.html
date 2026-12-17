@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gina Pepa Inmobiliaria | Asesoramiento y Activos Inmobiliarios en La Pampa</title>
+    <meta name="claude:search" content="Sitio web institucional de una inmobiliaria: presentación de la firma, propiedad comercial destacada con galería de fotos, cartera filtrable de casas, terrenos e inmuebles comerciales con fichas, servicios y contacto por WhatsApp. Estética en rosa pálido con bordó para títulos y botones, acentos malva y títulos serif. Similar a una web de bienes raíces o real estate.">
+    <meta name="description" content="Gina Pepa Inmobiliaria. Comercialización de activos corporativos, propiedades residenciales, inversiones y terrenos en Intendente Alvear y General Pico, La Pampa.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display (Editorial Corporativa) + Inter (UI de precisión) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <!-- Configuración de Design Tokens Corporativos -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Paleta rosa pálido + bordó/ciruela + malva
+                        brand: {
+                            50:  '#FBF1F6',
+                            100: '#F4E1EB',
+                            200: '#E6C5D6',
+                            300: '#D3A6BF',
+                            500: '#8A4E78',
+                            600: '#742F5E',
+                            700: '#6A2552',
+                            800: '#5E1F48',
+                            900: '#47163A',
+                        },
+                        // Malva / rosa viejo para acentos
+                        brass: {
+                            300: '#E9C6DA',
+                            400: '#D9A8C4',
+                            500: '#B97A9E',
+                            600: '#8A4E78',
+                        },
+                        // Bordó profundo para textos y fondos oscuros
+                        ink: {
+                            950: '#2E0F25',
+                            900: '#4A1A3A',
+                            800: '#5E1F48',
+                        },
+                        // Grises reemplazados por tonos rosados
+                        slate: {
+                            50:  '#FBF3F7',
+                            100: '#F5E8EE',
+                            200: '#EAD6E0',
+                            300: '#DCC0CE',
+                            400: '#B391A5',
+                            500: '#8E6A80',
+                            600: '#6E4C62',
+                            700: '#573A4E',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #4A1A3A;
+            background-color: #F8EEF3;
+        }
+        h1, h2, h3, .font-editorial {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        /* Animación sobria para el modal de ficha técnica */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-200 selection:text-brand-900">
+
+    <!-- =========================================================
+         BARRA INSTITUCIONAL SUPERIOR (Top Utility Bar)
+         ========================================================= -->
+    <div class="bg-ink-950 text-slate-300 text-xs border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+            <div class="flex items-center gap-4 truncate">
+                <span class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brass-400"></span>
+                    Intendente Alvear, La Pampa
+                </span>
+                <span class="hidden md:inline text-slate-600">|</span>
+                <span class="hidden md:inline text-slate-400">Asesoramiento Inmobiliario desde 2018</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="tel:+5492302457818" class="hover:text-white transition-colors font-medium tracking-wide">
+                    +54 9 2302 457818
+                </a>
+                <a href="https://instagram.com/ginapepainmobiliaria" target="_blank" rel="noopener noreferrer"
+                   class="hidden sm:inline hover:text-brass-300 transition-colors">
+                    @ginapepainmobiliaria
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         NAVEGACIÓN PRINCIPAL CORPORATIVA (Sticky)
+         ========================================================= -->
+    <header class="sticky top-0 z-40 bg-[#F8EEF3]/95 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Identidad de Marca (Logo GP Vectorial Refinado) -->
+                <a href="#inicio" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="w-11 h-11 flex-shrink-0">
+                        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                            <path d="M12 36L40 14L68 36V66H12V36Z" stroke="#5E1F48" stroke-width="2.2" stroke-linejoin="round" fill="#FBF1F6"/>
+                            <path d="M16 32C22 26 28 20 36 15" stroke="#8A4E78" stroke-width="2" stroke-linecap="round"/>
+                            <ellipse cx="22" cy="23" rx="3" ry="1.4" transform="rotate(-35 22 23)" fill="#8A4E78"/>
+                            <ellipse cx="28" cy="18" rx="2.8" ry="1.3" transform="rotate(-30 28 18)" fill="#8A4E78"/>
+                            <ellipse cx="18" cy="29" rx="2.6" ry="1.2" transform="rotate(-40 18 29)" fill="#8A4E78"/>
+                            <text x="40" y="54" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="24" fill="#4A1A3A" letter-spacing="1.5">GP</text>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col border-l border-slate-200 pl-3.5">
+                        <span class="font-serif text-lg font-bold tracking-[0.06em] text-ink-900 leading-none">GINA PEPA</span>
+                        <span class="text-[10px] uppercase tracking-[0.26em] text-brand-600 font-semibold mt-1">Inmobiliaria</span>
+                    </div>
+                </a>
+
+                <!-- Menú Desktop -->
+                <nav class="hidden lg:flex items-center gap-9 text-[13px] font-medium uppercase tracking-[0.08em] text-slate-600">
+                    <a href="#inicio" class="hover:text-brand-700 transition-colors text-ink-900 font-semibold">Inicio</a>
+                    <a href="#propiedades" class="hover:text-brand-700 transition-colors">Cartera</a>
+                    <a href="#servicios" class="hover:text-brand-700 transition-colors">Servicios</a>
+                    <a href="#firma" class="hover:text-brand-700 transition-colors">La Firma</a>
+                    <a href="#contacto" class="hover:text-brand-700 transition-colors">Contacto</a>
+                </nav>
+
+                <!-- CTA Corporativo + Botón Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#contacto"
+                       class="hidden sm:inline-flex items-center gap-2 bg-brand-800 hover:bg-brand-900 text-white text-xs font-semibold uppercase tracking-[0.12em] px-5 py-3 rounded-md shadow-sm transition-colors">
+                        <span>Solicitar Asesoramiento</span>
+                    </a>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menú de navegación"
+                            class="lg:hidden p-2.5 rounded-md text-ink-900 hover:bg-slate-100 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#F8EEF3] border-t border-slate-200 px-4 py-4 space-y-1.5 shadow-xl">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-md text-sm font-semibold text-brand-800 bg-brand-50">Inicio</a>
+            <a href="#propiedades" class="mobile-link block px-4 py-3 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-50">Cartera de Propiedades (5)</a>
+            <a href="#servicios" class="mobile-link block px-4 py-3 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-50">Servicios Inmobiliarios</a>
+            <a href="#firma" class="mobile-link block px-4 py-3 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-50">La Firma</a>
+            <a href="#contacto" class="mobile-link block px-4 py-3 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-50">Contacto</a>
+            <a href="https://wa.me/5492302457818?text=Hola%20Gina%2C%20solicito%20asesoramiento%20inmobiliario." target="_blank" rel="noopener noreferrer"
+               class="block text-center bg-brand-800 text-white text-xs font-semibold uppercase tracking-wider px-4 py-3.5 rounded-md mt-3">
+                Contacto Directo · 2302 457818
+            </a>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         HERO ARQUITECTÓNICO CORPORATIVO
+         ========================================================= -->
+    <section id="inicio" class="relative bg-gradient-to-br from-[#FBF3F7] via-[#F6E7EE] to-[#EFD9E4] text-ink-900 overflow-hidden">
+        <!-- Imagen arquitectónica de fondo con overlay sobrio -->
+        <div class="absolute inset-0">
+            <img src="img/cofco-frente.jpg"
+                 alt=""
+                 class="w-full h-full object-cover opacity-[0.07]">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#FBF3F7] via-[#F8EEF3]/90 to-transparent"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Columna Editorial Principal -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/70 border border-brand-200 text-brand-700 text-[11px] font-semibold uppercase tracking-[0.2em] mb-6">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-700"></span>
+                        Asesoramiento Inmobiliario &amp; Activos en La Pampa
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-semibold text-ink-900 tracking-tight leading-[1.1] mb-6">
+                        Solidez patrimonial y gestión inmobiliaria de <span class="text-brand-500 italic font-normal">precisión</span>.
+                    </h1>
+
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mb-9 font-light">
+                        Compra, venta e inversión en Intendente Alvear y la región, con asesoramiento directo, información clara y acompañamiento en cada paso de la operación.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#destacada"
+                           class="inline-flex items-center justify-center gap-2.5 bg-brand-800 hover:bg-brand-900 text-white text-xs font-bold uppercase tracking-[0.14em] px-7 py-4 rounded-md shadow-lg transition-colors">
+                            <span>Ver Propiedad Destacada</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                        <a href="#propiedades"
+                           class="inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-50 text-ink-900 border border-brand-200 text-xs font-semibold uppercase tracking-[0.14em] px-7 py-4 rounded-md transition-colors">
+                            <span>Explorar Cartera (5 Activos)</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Ejecutiva de Acceso Rápido -->
+                <div class="lg:col-span-5">
+                    <div class="bg-ink-900 border border-white/10 rounded-lg p-6 sm:p-7 shadow-2xl">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                            <div>
+                                <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-brass-400 block">Oportunidad Destacada</span>
+                                <h2 class="font-serif text-xl font-semibold text-white mt-0.5">Edificio Comercial y Oficinas</h2>
+                            </div>
+                            <span class="text-[11px] font-mono text-slate-300 bg-white/10 px-2.5 py-1 rounded">REF. GP-001</span>
+                        </div>
+
+                        <div class="aspect-[16/9] rounded-md overflow-hidden mb-5 border border-white/10">
+                            <img src="img/cofco-frente.jpg"
+                                 alt="Frente del edificio con vidriera y cartel de venta"
+                                 class="w-full h-full object-cover">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs mb-5">
+                            <div class="bg-white/5 rounded-md p-3 border border-white/5">
+                                <span class="text-slate-400 block">Ubicación</span>
+                                <span class="text-white font-medium mt-0.5 block">Zona comercial</span>
+                            </div>
+                            <div class="bg-white/5 rounded-md p-3 border border-white/5">
+                                <span class="text-slate-400 block">Tipología</span>
+                                <span class="text-white font-medium mt-0.5 block">Oficinas &amp; Comercial</span>
+                            </div>
+                        </div>
+
+                        <a href="#destacada"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-white text-ink-950 hover:bg-slate-100 text-xs font-bold uppercase tracking-[0.12em] py-3.5 px-4 rounded-md transition-colors">
+                            <span>Ver Ficha Completa</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Indicadores Institucionales -->
+            <div class="mt-14 pt-8 border-t border-brand-200 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+                <div>
+                    <span class="font-serif text-2xl sm:text-3xl font-semibold text-ink-900 block">2018</span>
+                    <span class="text-xs text-slate-500 uppercase tracking-wider mt-1 block">Inicio de Operaciones</span>
+                </div>
+                <div>
+                    <span class="font-serif text-2xl sm:text-3xl font-semibold text-ink-900 block">5</span>
+                    <span class="text-xs text-slate-500 uppercase tracking-wider mt-1 block">Propiedades en venta</span>
+                </div>
+                <div>
+                    <span class="font-serif text-2xl sm:text-3xl font-semibold text-ink-900 block">La Pampa</span>
+                    <span class="text-xs text-slate-500 uppercase tracking-wider mt-1 block">Zona de trabajo</span>
+                </div>
+                <div>
+                    <span class="font-serif text-2xl sm:text-3xl font-semibold text-brand-500 block">Integral</span>
+                    <span class="text-xs text-slate-500 uppercase tracking-wider mt-1 block">Acompañamiento hasta la firma</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PROPIEDAD PRINCIPAL (#1 DE 5): EDIFICIO COMERCIAL
+         ========================================================= -->
+    <section id="destacada" class="py-20 lg:py-28 bg-[#F8EEF3] border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Encabezado tipo Memorándum de Inversión -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 border-b border-slate-200">
+                <div>
+                    <div class="flex flex-wrap items-center gap-3 mb-3">
+                        <span class="px-2.5 py-1 rounded bg-brand-800 text-white text-[11px] font-semibold uppercase tracking-[0.16em]">
+                            Activo Principal
+                        </span>
+                        <span class="text-xs font-mono text-slate-500 uppercase">REF. GP-001 · Comercial / Corporativo</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-ink-900 leading-tight">
+                        Edificio Comercial y Oficinas
+                    </h2>
+                    <p class="text-slate-500 mt-2 flex items-center gap-2 text-sm">
+                        <svg class="w-4 h-4 text-brand-700 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        Intendente Alvear, La Pampa · Zona comercial
+                    </p>
+                </div>
+
+                <div class="lg:text-right flex-shrink-0">
+                    <span class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Condición Comercial</span>
+                    <span class="font-serif text-2xl sm:text-3xl font-semibold text-brand-800">En Venta · Valor a Consultar</span>
+                </div>
+            </div>
+
+            <!-- Grid Galería + Especificaciones Técnicas -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Columna Galería (7 cols) -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="relative rounded-lg overflow-hidden bg-slate-100 aspect-[16/10] border border-slate-200 shadow-sm group">
+                        <img id="cofco-main-img"
+                             src="img/cofco-frente.jpg"
+                             alt="Frente del edificio con vidriera y cartel de venta"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.015]">
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/85 via-ink-950/40 to-transparent p-5 flex items-end justify-between gap-4">
+                            <p id="cofco-img-caption" class="text-white text-xs sm:text-sm font-medium">
+                                Frente vidriado sobre vereda arbolada
+                            </p>
+                            <button type="button" onclick="openPropertyModal(0)"
+                                    class="flex-shrink-0 bg-white/95 hover:bg-white text-ink-900 text-[11px] font-semibold uppercase tracking-wider px-3.5 py-2 rounded transition-colors">
+                                Ficha Técnica
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Miniaturas 4 vistas reales (reemplazar URLs por tus fotos locales al publicar) -->
+                    <div class="grid grid-cols-3 gap-3" id="cofco-thumbs">
+                        <button type="button" onclick="setCofcoImage(0)" aria-label="Ver foto: Frente del edificio"
+                                class="cofco-thumb relative rounded-md overflow-hidden aspect-[4/3] border-2 border-brand-700 opacity-100 transition-all">
+                            <img src="img/cofco-frente.jpg" alt="" class="w-full h-full object-cover">
+                            <span class="absolute inset-x-0 bottom-0 bg-ink-950/75 text-[10px] text-white py-1 px-2 text-left font-medium truncate">Frente</span>
+                        </button>
+                        <button type="button" onclick="setCofcoImage(1)" aria-label="Ver foto: Oficinas con divisiones de vidrio"
+                                class="cofco-thumb relative rounded-md overflow-hidden aspect-[4/3] border-2 border-transparent opacity-65 hover:opacity-100 transition-all">
+                            <img src="img/cofco-oficinas.jpg" alt="" class="w-full h-full object-cover">
+                            <span class="absolute inset-x-0 bottom-0 bg-ink-950/75 text-[10px] text-white py-1 px-2 text-left font-medium truncate">Oficinas</span>
+                        </button>
+                        <button type="button" onclick="setCofcoImage(2)" aria-label="Ver foto: Sala de reuniones"
+                                class="cofco-thumb relative rounded-md overflow-hidden aspect-[4/3] border-2 border-transparent opacity-65 hover:opacity-100 transition-all">
+                            <img src="img/cofco-sala.jpg" alt="" class="w-full h-full object-cover">
+                            <span class="absolute inset-x-0 bottom-0 bg-ink-950/75 text-[10px] text-white py-1 px-2 text-left font-medium truncate">Sala de reuniones</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Columna Resumen Ejecutivo y Especificaciones (5 cols) -->
+                <div class="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-6 sm:p-8">
+                    <h3 class="font-serif text-2xl font-semibold text-ink-900 mb-3">
+                        Una sede lista para empresas y estudios
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Inmueble comercial con oficinas en Intendente Alvear. Frente vidriado, oficinas independientes y sala de reuniones: una sede lista para empresas, estudios profesionales o consultorios.
+                    </p>
+
+                    <!-- Tabla técnica estructurada -->
+                    <div class="border-t border-slate-200 divide-y divide-slate-200 text-sm mb-7">
+                        <div class="py-3 flex justify-between gap-4">
+                            <span class="text-slate-500">Operación</span>
+                            <span class="font-medium text-ink-900 text-right">Venta</span>
+                        </div>
+                        <div class="py-3 flex justify-between gap-4">
+                            <span class="text-slate-500">Tipo</span>
+                            <span class="font-medium text-ink-900 text-right">Edificio comercial / oficinas</span>
+                        </div>
+                        <div class="py-3 flex justify-between gap-4">
+                            <span class="text-slate-500">Ubicación</span>
+                            <span class="font-medium text-ink-900 text-right">Zona comercial</span>
+                        </div>
+                        <div class="py-3 flex justify-between gap-4">
+                            <span class="text-slate-500">Espacios</span>
+                            <span class="font-medium text-ink-900 text-right">Oficinas privadas con divisiones de vidrio</span>
+                        </div>
+                        <div class="py-3 flex justify-between gap-4">
+                            <span class="text-slate-500">Reuniones</span>
+                            <span class="font-medium text-ink-900 text-right">Sala de reuniones</span>
+                        </div>
+                        <div class="py-3 flex justify-between gap-4">
+                            <span class="text-slate-500">Estado</span>
+                            <span class="font-medium text-ink-900 text-right">Disponible</span>
+                        </div>
+                    </div>
+
+                    <!-- Botones de acción ejecutiva -->
+                    <div class="space-y-3">
+                        <a href="https://wa.me/5492302457818?text=Hola%20Gina%2C%20quiero%20coordinar%20una%20visita%20al%20edificio%20comercial%20y%20oficinas%20(REF.%20GP-001)."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-brand-800 hover:bg-brand-900 text-white text-xs font-semibold uppercase tracking-[0.14em] px-6 py-4 rounded-md shadow-sm transition-colors">
+                            <span>Coordinar Visita</span>
+                        </a>
+                        <button type="button" onclick="openPropertyModal(0)"
+                                class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-ink-900 border border-slate-300 text-xs font-semibold uppercase tracking-[0.12em] px-6 py-3.5 rounded-md transition-colors">
+                            Ver Ficha Completa
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         CARTERA DE PROPIEDADES (Las 5 propiedades con filtro)
+         ========================================================= -->
+    <section id="propiedades" class="py-20 lg:py-28 bg-[#F3E3EB] border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-700 block mb-2">Cartera Seleccionada</span>
+                    <h2 class="text-3xl sm:text-4xl font-semibold text-ink-900">
+                        Propiedades Disponibles
+                    </h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+                        Casas, terrenos e inmuebles comerciales en Intendente Alvear y General Pico. Consultá por cualquiera y te enviamos la información completa.
+                    </p>
+                </div>
+
+                <!-- Filtros sobrios -->
+                <div class="flex flex-wrap gap-2" id="filter-buttons">
+                    <button type="button" data-filter="todas" class="filter-btn active px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider bg-ink-900 text-white transition-colors">
+                        Todas (5)
+                    </button>
+                    <button type="button" data-filter="comercial" class="filter-btn px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition-colors">
+                        Comercial
+                    </button>
+                    <button type="button" data-filter="casas" class="filter-btn px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition-colors">
+                        Residencial
+                    </button>
+                    <button type="button" data-filter="inversion" class="filter-btn px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition-colors">
+                        Inversión
+                    </button>
+                    <button type="button" data-filter="terrenos" class="filter-btn px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition-colors">
+                        Terrenos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de las 5 Propiedades -->
+            <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Renderizado dinámico desde JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SERVICIOS CORPORATIVOS E INMOBILIARIOS
+         ========================================================= -->
+    <section id="servicios" class="py-20 lg:py-24 bg-[#F8EEF3] border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-14">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-700 block mb-2">Áreas de Práctica</span>
+                <h2 class="text-3xl sm:text-4xl font-semibold text-ink-900">
+                    Servicios diseñados para resguardar su patrimonio
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-7 rounded-lg border border-slate-200 bg-white hover:border-brand-300 transition-colors">
+                    <span class="font-mono text-xs font-semibold text-brass-600 block mb-4">01 / COMERCIALIZACIÓN</span>
+                    <h3 class="font-serif text-xl font-semibold text-ink-900 mb-2.5">Ventas y Permutas</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Estrategia de difusión segmentada para inmuebles comerciales, viviendas familiares, lotes céntricos y propiedades de renta.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-lg border border-slate-200 bg-white hover:border-brand-300 transition-colors">
+                    <span class="font-mono text-xs font-semibold text-brass-600 block mb-4">02 / VALUACIÓN</span>
+                    <h3 class="font-serif text-xl font-semibold text-ink-900 mb-2.5">Tasaciones Técnicas</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Análisis comparativo real del mercado de Intendente Alvear y la región para definir valores competitivos y defendibles.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-lg border border-slate-200 bg-white hover:border-brand-300 transition-colors">
+                    <span class="font-mono text-xs font-semibold text-brass-600 block mb-4">03 / CAPITAL</span>
+                    <h3 class="font-serif text-xl font-semibold text-ink-900 mb-2.5">Asesoría a Inversores</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Identificación de oportunidades con potencial de renta mensual o desarrollo comercial en ubicaciones estratégicas.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-lg border border-slate-200 bg-white hover:border-brand-300 transition-colors">
+                    <span class="font-mono text-xs font-semibold text-brass-600 block mb-4">04 / CIERRE</span>
+                    <h3 class="font-serif text-xl font-semibold text-ink-900 mb-2.5">Acompañamiento Integral</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Seguimiento documental y coordinación entre partes desde la reserva inicial hasta la firma de escritura pública.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         LA FIRMA / DIRECCIÓN (Gina Pepa)
+         ========================================================= -->
+    <section id="firma" class="py-20 lg:py-28 bg-ink-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Imagen editorial -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-lg overflow-hidden border border-white/15 aspect-[4/5] bg-ink-900">
+                                                <img src="img/gina.jpg"
+                             alt="Gina Pepa trabajando en su escritorio"
+                             class="w-full h-full object-cover opacity-90">
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950 via-ink-950/70 to-transparent p-6">
+                            <span class="text-[11px] uppercase tracking-[0.2em] text-brass-300 font-semibold block">Fundadora</span>
+                            <span class="font-serif text-2xl font-semibold text-white">Gina Pepa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido institucional -->
+                <div class="lg:col-span-7">
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-brass-400 block mb-3">La Firma · Trayectoria</span>
+                    <h2 class="text-3xl sm:text-4xl font-semibold text-white leading-tight mb-6">
+                        Compromiso, transparencia y visión de largo plazo en el mercado pampeano.
+                    </h2>
+
+                    <div class="w-16 h-0.5 bg-brass-400 mb-7"></div>
+
+                    <div class="space-y-4 text-slate-300 text-base leading-relaxed font-light">
+                        <p>
+                            Desde 2018, <strong class="text-white font-medium">Gina Pepa Inmobiliaria</strong> brinda un servicio profesional orientado a resultados concretos en Intendente Alvear, La Pampa y zonas de influencia.
+                        </p>
+                        <p>
+                            Cada operación inmobiliaria representa una decisión patrimonial relevante. Por eso priorizamos el trato directo, el análisis honesto de cada inmueble y la seguridad operativa en todas las instancias de negociación.
+                        </p>
+                    </div>
+
+                    <blockquote class="mt-8 pl-5 border-l-2 border-brass-400 font-serif italic text-xl text-brass-300">
+                        "Tu próximo capítulo comienza acá."
+                    </blockquote>
+
+                    <div class="mt-10 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div>
+                            <h4 class="text-xs font-semibold uppercase tracking-wider text-white">Confidencialidad</h4>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Manejo reservado de consultas corporativas e inversiones.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-semibold uppercase tracking-wider text-white">Transparencia</h4>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Información clara sobre documentación y condiciones reales.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-semibold uppercase tracking-wider text-white">Presencia Local</h4>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Conocimiento directo del mercado de Intendente Alvear y la zona.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACTO CORPORATIVO
+         ========================================================= -->
+    <section id="contacto" class="py-20 lg:py-28 bg-[#F3E3EB]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Canales Directos -->
+                <div class="lg:col-span-5">
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-700 block mb-2">Contacto Directo</span>
+                    <h2 class="text-3xl sm:text-4xl font-semibold text-ink-900 mb-4">
+                        Coordine una entrevista o consulta comercial
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
+                        Atención personalizada para consultas por compra, venta, tasaciones o visitas programadas a todas las propiedades en cartera.
+                    </p>
+
+                    <div class="space-y-4">
+                        <a href="https://wa.me/5492302457818" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center justify-between p-5 rounded-lg bg-white border border-slate-200 hover:border-brand-500 transition-colors group">
+                            <div>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Teléfono / WhatsApp Corporativo</span>
+                                <span class="text-base font-semibold text-ink-900 mt-0.5 block">02302 457818</span>
+                            </div>
+                            <span class="text-xs font-semibold text-brand-700 group-hover:translate-x-1 transition-transform">Escribir →</span>
+                        </a>
+
+                        <a href="https://instagram.com/ginapepainmobiliaria" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center justify-between p-5 rounded-lg bg-white border border-slate-200 hover:border-brand-500 transition-colors group">
+                            <div>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Canal Oficial Instagram</span>
+                                <span class="text-base font-semibold text-ink-900 mt-0.5 block">@ginapepainmobiliaria</span>
+                            </div>
+                            <span class="text-xs font-semibold text-brand-700 group-hover:translate-x-1 transition-transform">Visitar →</span>
+                        </a>
+
+                        <div class="p-5 rounded-lg bg-white border border-slate-200">
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Jurisdicción y Oficina</span>
+                            <span class="text-base font-semibold text-ink-900 mt-0.5 block">Intendente Alvear, La Pampa · Argentina</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario Ejecutivo -->
+                <div class="lg:col-span-7 bg-white rounded-lg p-7 sm:p-10 border border-slate-200 shadow-sm">
+                    <h3 class="font-serif text-2xl font-semibold text-ink-900 mb-1.5">Formulario de Consulta</h3>
+                    <p class="text-sm text-slate-500 mb-7">Complete sus datos para recibir respuesta directa vía WhatsApp.</p>
+
+                    <form id="contact-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="c-nombre" class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Nombre y Apellido / Empresa</label>
+                                <input id="c-nombre" type="text" required placeholder="Ej: Juan Pérez / Estudio Contable"
+                                       class="w-full px-4 py-3 rounded-md border border-slate-300 focus:border-brand-700 focus:ring-1 focus:ring-brand-700 outline-none text-sm transition-colors">
+                            </div>
+                            <div>
+                                <label for="c-telefono" class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Teléfono de Contacto</label>
+                                <input id="c-telefono" type="tel" required placeholder="Ej: 2302 123456"
+                                       class="w-full px-4 py-3 rounded-md border border-slate-300 focus:border-brand-700 focus:ring-1 focus:ring-brand-700 outline-none text-sm transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="c-propiedad" class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Referencia de Interés</label>
+                            <select id="c-propiedad"
+                                    class="w-full px-4 py-3 rounded-md border border-slate-300 focus:border-brand-700 focus:ring-1 focus:ring-brand-700 outline-none text-sm bg-white transition-colors">
+                                <option value="REF. GP-001 · Edificio Comercial y Oficinas (Destacada)">REF. GP-001 · Edificio Comercial y Oficinas (Destacada)</option>
+                                <option value="REF. GP-002 · Casa cerca de Av. Sarmiento y Plaza Güemes">REF. GP-002 · Casa cerca de Av. Sarmiento y Plaza Güemes</option>
+                                <option value="REF. GP-003 · Gran inmueble céntrico (terreno 20 × 50 m)">REF. GP-003 · Gran inmueble céntrico (terreno 20 × 50 m)</option>
+                                <option value="REF. GP-004 · Casa en General Pico">REF. GP-004 · Casa en General Pico</option>
+                                <option value="REF. GP-005 · 3 Terrenos Céntricos en L (25 de Mayo y J.J. Paso)">REF. GP-005 · 3 Terrenos Céntricos en L (25 de Mayo y J.J. Paso)</option>
+                                <option value="Solicitud de Tasación / Consulta General">Solicitud de Tasación / Consulta General</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="c-mensaje" class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Detalle de la Consulta</label>
+                            <textarea id="c-mensaje" rows="4" required placeholder="Indique el motivo de su consulta o disponibilidad horaria para coordinar una visita..."
+                                      class="w-full px-4 py-3 rounded-md border border-slate-300 focus:border-brand-700 focus:ring-1 focus:ring-brand-700 outline-none text-sm transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full bg-brand-800 hover:bg-brand-900 text-white text-xs font-semibold uppercase tracking-[0.14em] py-4 px-6 rounded-md shadow-sm transition-colors">
+                            Enviar Consulta Directa
+                        </button>
+
+                        <!-- Feedback en página -->
+                        <div id="form-feedback" class="hidden p-4 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+                            Su consulta está lista. <a id="form-wa" href="https://wa.me/5492302457818" target="_blank" rel="noopener noreferrer" class="font-semibold underline">Abrir WhatsApp para enviarla</a>. También puede comunicarse directamente al <strong>02302 457818</strong>.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         FOOTER CORPORATIVO MULTICOLUMNA
+         ========================================================= -->
+    <footer class="bg-ink-950 text-slate-400 pt-16 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="font-serif text-xl font-bold text-white tracking-[0.06em]">GINA PEPA</span>
+                        <span class="text-slate-600">|</span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-brass-400 font-semibold">Inmobiliaria</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+                        Servicio inmobiliario personalizado en Intendente Alvear, La Pampa, desde 2018.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-white mb-4">Navegación</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#destacada" class="hover:text-white transition-colors">Propiedad Destacada</a></li>
+                        <li><a href="#propiedades" class="hover:text-white transition-colors">Cartera de Propiedades</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition-colors">Servicios</a></li>
+                        <li><a href="#firma" class="hover:text-white transition-colors">La Firma</a></li>
+                        <li><a href="#contacto" class="hover:text-white transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-white mb-4">Contacto Directo</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>Intendente Alvear, La Pampa, Argentina</li>
+                        <li>Tel / WhatsApp: <a href="https://wa.me/5492302457818" target="_blank" rel="noopener noreferrer" class="text-white hover:text-brass-300 transition-colors">02302 457818</a></li>
+                        <li>Instagram: <a href="https://instagram.com/ginapepainmobiliaria" target="_blank" rel="noopener noreferrer" class="text-white hover:text-brass-300 transition-colors">@ginapepainmobiliaria</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 Gina Pepa Inmobiliaria. Todos los derechos reservados.</p>
+                <p>Intendente Alvear · La Pampa</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         BOTÓN FLOTANTE DISCRETO DE WHATSAPP
+         ========================================================= -->
+    <a href="https://wa.me/5492302457818?text=Hola%20Gina%2C%20me%20comunico%20desde%20la%20web%20de%20Gina%20Pepa%20Inmobiliaria."
+       target="_blank" rel="noopener noreferrer" aria-label="Contacto vía WhatsApp"
+       class="fixed bottom-5 right-5 z-40 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5b] text-white shadow-2xl transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-brass-300">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.04c0-5.22 4.25-9.46 9.48-9.46 2.53 0 4.91.99 6.7 2.78a9.4 9.4 0 0 1 2.77 6.69c0 5.22-4.25 9.47-9.47 9.47zm8.06-17.53A11.33 11.33 0 0 0 12.04.63C5.76.63.65 5.74.65 12.02c0 2.01.52 3.97 1.52 5.69L.55 23.6l6.03-1.58a11.37 11.37 0 0 0 5.45 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg>
+    </a>
+
+    <!-- =========================================================
+         MODAL DE FICHA TÉCNICA DETALLADA
+         ========================================================= -->
+    <div id="property-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-950/80 backdrop-blur-sm overflow-y-auto">
+        <div class="modal-animate bg-white rounded-lg max-w-3xl w-full overflow-hidden shadow-2xl my-8 relative border border-slate-200">
+            <button type="button" onclick="closePropertyModal()" aria-label="Cerrar ficha técnica"
+                    class="absolute top-4 right-4 z-10 w-9 h-9 rounded-md bg-white/95 hover:bg-white text-ink-900 flex items-center justify-center shadow transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <div class="h-64 sm:h-80 w-full bg-slate-100 relative">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute bottom-4 left-4 flex items-center gap-2">
+                    <span id="modal-ref" class="bg-ink-950/90 text-white font-mono text-[11px] px-3 py-1.5 rounded"></span>
+                    <span id="modal-badge" class="bg-brand-800 text-white text-[11px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded"></span>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8">
+                <p id="modal-location" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-700 mb-1.5"></p>
+                <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-ink-900 mb-3"></h3>
+                <p id="modal-desc" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6"></p>
+
+                <h4 class="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-900 mb-3 pt-4 border-t border-slate-200">Especificaciones del Inmueble</h4>
+                <ul id="modal-features" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700 mb-8"></ul>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-5 border-t border-slate-200">
+                    <a id="modal-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 inline-flex items-center justify-center gap-2 bg-brand-800 hover:bg-brand-900 text-white text-xs font-semibold uppercase tracking-[0.14em] py-3.5 px-6 rounded-md transition-colors">
+                        <span>Solicitar Información por WhatsApp</span>
+                    </a>
+                    <button type="button" onclick="closePropertyModal()"
+                            class="px-6 py-3.5 rounded-md border border-slate-300 text-ink-900 text-xs font-semibold uppercase tracking-wider hover:bg-slate-50 transition-colors">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT: GALERÍA PROPIEDAD DESTACADA, CATÁLOGO (5) Y MODAL
+         ========================================================= -->
+    <script>
+        /**
+         * GALERÍA DE LA PROPIEDAD PRINCIPAL
+         */
+        const cofcoGallery = [
+            { src: 'img/cofco-frente.jpg', caption: 'Frente vidriado sobre vereda arbolada' },
+            { src: 'img/cofco-oficinas.jpg', caption: 'Oficinas con divisiones de vidrio · Ambientación de referencia' },
+            { src: 'img/cofco-sala.jpg', caption: 'Sala de reuniones · Ambientación de referencia' }
+        ];
+
+        function setCofcoImage(index) {
+            const item = cofcoGallery[index];
+            const mainImg = document.getElementById('cofco-main-img');
+            const caption = document.getElementById('cofco-img-caption');
+            const thumbs = document.querySelectorAll('.cofco-thumb');
+
+            if (mainImg && item) {
+                mainImg.src = item.src;
+                mainImg.alt = item.caption;
+                caption.textContent = item.caption;
+            }
+
+            thumbs.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.add('border-brand-700', 'opacity-100');
+                    btn.classList.remove('border-transparent', 'opacity-65');
+                } else {
+                    btn.classList.remove('border-brand-700', 'opacity-100');
+                    btn.classList.add('border-transparent', 'opacity-65');
+                }
+            });
+        }
+
+        /**
+         * CATÁLOGO CORPORATIVO DE LAS 5 PROPIEDADES EN VENTA
+         */
+        const properties = [
+            {
+                id: 0, ref: 'REF. GP-001', featured: true, category: 'comercial',
+                badge: 'Destacada', typeLabel: 'Edificio comercial',
+                title: 'Edificio comercial y oficinas',
+                location: 'Intendente Alvear · Zona comercial',
+                price: 'Consultar valor',
+                summary: 'Inmueble comercial con frente vidriado, oficinas privadas y sala de reuniones.',
+                description: 'Inmueble comercial en Intendente Alvear. Frente vidriado, oficinas independientes y sala de reuniones: una sede lista para empresas, estudios profesionales o consultorios.',
+                image: 'img/cofco-frente.jpg',
+                highlights: ['Frente vidriado', 'Oficinas privadas', 'Sala de reuniones'],
+                features: ['Frente vidriado', 'Oficinas privadas', 'Divisiones de vidrio', 'Sala de reuniones', 'Pasillo central', 'Iluminación embutida']
+            },
+            {
+                id: 1, ref: 'REF. GP-002', featured: false, category: 'casas',
+                badge: 'Sobre asfalto', typeLabel: 'Casa',
+                title: 'Casa a metros de Av. Sarmiento y Plaza Güemes',
+                location: 'Intendente Alvear · Sobre asfalto',
+                price: 'Consultar valor',
+                summary: 'Casa sobre asfalto, a metros de Av. Sarmiento y Plaza Güemes, con cocina, cochera semicubierta y patio.',
+                description: 'Casa en venta ubicada a metros de Avenida Sarmiento y Plaza Güemes, sobre calle asfaltada. Cuenta con cocina, cochera semicubierta y patio.',
+                image: 'img/casa-sarmiento.jpg',
+                highlights: ['Cocina', 'Cochera semicubierta', 'Patio'],
+                features: ['A metros de Av. Sarmiento y Plaza Güemes', 'Sobre asfalto', 'Cocina', 'Cochera semicubierta', 'Patio']
+            },
+            {
+                id: 2, ref: 'REF. GP-003', featured: false, category: 'inversion',
+                badge: 'Zona céntrica', typeLabel: 'Casa con terreno',
+                title: 'Gran inmueble en zona céntrica',
+                location: 'Intendente Alvear · Terreno de 20 × 50 m',
+                price: 'Buen precio',
+                summary: 'Casa sobre un terreno de 20 × 50 m en zona céntrica, con gran superficie y múltiples posibilidades de uso.',
+                description: 'Inmueble en zona céntrica sobre un terreno de 20 × 50 metros. Gran superficie con múltiples posibilidades de uso, a buen precio.',
+                image: 'img/centro-20x50.jpg',
+                highlights: ['Terreno 20 × 50 m', 'Gran superficie', 'Buen precio'],
+                features: ['Terreno de 20 × 50 m', 'Zona céntrica', 'Gran superficie', 'Múltiples posibilidades de uso', 'Buen precio']
+            },
+            {
+                id: 3, ref: 'REF. GP-004', featured: false, category: 'casas',
+                badge: 'Impecable estado', typeLabel: 'Casa',
+                title: 'Casa en impecable estado en General Pico',
+                location: 'General Pico, La Pampa',
+                price: 'Consultar valor',
+                summary: 'Casa en impecable estado con 3 habitaciones, 2 baños, oficina, living comedor, garage, quincho y patio.',
+                description: 'Casa en venta en General Pico, en impecable estado. Tiene 3 habitaciones, 2 baños, oficina, living comedor, garage, quincho y patio.',
+                image: 'img/casa-pico.jpg',
+                highlights: ['3 habitaciones', '2 baños + oficina', 'Quincho y garage'],
+                features: ['3 habitaciones', '2 baños', 'Oficina', 'Living comedor', 'Garage', 'Quincho y patio']
+            },
+            {
+                id: 4, ref: 'REF. GP-005', featured: false, category: 'terrenos',
+                badge: 'Pleno centro', typeLabel: 'Terrenos',
+                title: '3 terrenos en pleno centro',
+                location: '25 de Mayo y Juan José Paso · Intendente Alvear',
+                price: 'Consultar valor',
+                summary: 'Dos terrenos sobre 25 de Mayo y uno sobre J. J. Paso, con todos los servicios. Opción de terreno en L con doble frente.',
+                description: 'Tres terrenos en pleno centro de Intendente Alvear: dos sobre calle 25 de Mayo y uno sobre calle Juan José Paso. Todos los servicios. Se pueden adquirir juntos formando un terreno en L con doble frente.',
+                image: 'img/terrenos.jpg',
+                highlights: ['Todos los servicios', 'Doble frente', 'Opción terreno en L'],
+                features: ['2 terrenos sobre 25 de Mayo', '1 terreno sobre Juan José Paso', 'Todos los servicios', 'Opción de terreno en L con doble frente']
+            }
+        ];
+
+        function renderProperties(filter = 'todas') {
+            const grid = document.getElementById('properties-grid');
+            if (!grid) return;
+
+            const filtered = filter === 'todas'
+                ? properties
+                : properties.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(prop => `
+                <article class="bg-white rounded-lg overflow-hidden border ${prop.featured ? 'border-brand-700 ring-1 ring-brand-700/20' : 'border-slate-200'} hover:shadow-lg transition-all duration-300 flex flex-col group">
+                    <!-- Fotografía -->
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                        <img src="${prop.image}"
+                             alt="${prop.title}" loading="lazy"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute top-3 left-3 flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded text-[10px] font-semibold uppercase tracking-wider ${prop.featured ? 'bg-brass-500 text-ink-950' : 'bg-ink-950/85 text-white backdrop-blur-sm'}">
+                                ${prop.badge}
+                            </span>
+                        </div>
+                        <span class="absolute top-3 right-3 bg-white/95 text-ink-900 font-mono text-[10px] font-semibold px-2.5 py-1 rounded shadow-sm">
+                            ${prop.ref}
+                        </span>
+                    </div>
+
+                    <!-- Información -->
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-700 mb-2">
+                                <span>${prop.typeLabel}</span>
+                                <span class="text-ink-900">${prop.price}</span>
+                            </div>
+
+                            <h3 class="font-serif text-xl font-semibold text-ink-900 leading-snug mb-2 group-hover:text-brand-700 transition-colors">
+                                ${prop.title}
+                            </h3>
+
+                            <p class="text-xs text-slate-500 flex items-center gap-1.5 mb-3">
+                                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                ${prop.location}
+                            </p>
+
+                            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                                ${prop.summary}
+                            </p>
+
+                            <!-- Etiquetas técnicas -->
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                ${prop.highlights.map(h => `
+                                    <span class="text-[11px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded border border-slate-200/80">
+                                        ${h}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Acciones -->
+                        <div class="flex items-center gap-2.5 pt-4 border-t border-slate-100">
+                            <button type="button" onclick="openPropertyModal(${prop.id})"
+                                    class="flex-1 bg-ink-900 hover:bg-brand-800 text-white text-[11px] font-semibold uppercase tracking-[0.12em] py-3 px-4 rounded-md transition-colors">
+                                Ver Ficha
+                            </button>
+                            <a href="https://wa.me/5492302457818?text=${encodeURIComponent('Hola Gina, solicito información sobre ' + prop.ref + ' - ' + prop.title)}"
+                               target="_blank" rel="noopener noreferrer"
+                               class="px-4 py-3 rounded-md border border-slate-300 text-ink-900 hover:border-brand-700 hover:text-brand-700 text-[11px] font-semibold uppercase tracking-wider transition-colors">
+                                Consultar
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openPropertyModal(id) {
+            const prop = properties.find(p => p.id === id);
+            if (!prop) return;
+
+            document.getElementById('modal-img').src = prop.image;
+            document.getElementById('modal-img').alt = prop.title;
+            document.getElementById('modal-ref').textContent = prop.ref;
+            document.getElementById('modal-badge').textContent = prop.badge + ' · ' + prop.price;
+            document.getElementById('modal-location').textContent = prop.typeLabel + ' · ' + prop.location;
+            document.getElementById('modal-title').textContent = prop.title;
+            document.getElementById('modal-desc').textContent = prop.description;
+
+            const featuresList = document.getElementById('modal-features');
+            featuresList.innerHTML = prop.features.map(f => `
+                <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-700 flex-shrink-0 mt-2"></span>
+                    <span>${f}</span>
+                </li>
+            `).join('');
+
+            const waLink = document.getElementById('modal-whatsapp');
+            waLink.href = `https://wa.me/5492302457818?text=${encodeURIComponent('Hola Gina, solicito información técnica y condiciones sobre ' + prop.ref + ': ' + prop.title + ' (' + prop.location + ').')}`;
+
+            const modal = document.getElementById('property-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePropertyModal() {
+            const modal = document.getElementById('property-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProperties('todas');
+
+            // Filtros de cartera
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-ink-900', 'text-white');
+                        b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                    });
+                    btn.classList.add('bg-ink-900', 'text-white');
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                    renderProperties(btn.dataset.filter);
+                });
+            });
+
+            // Menú mobile
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Cierre de modal
+            const modal = document.getElementById('property-modal');
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closePropertyModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closePropertyModal();
+            });
+
+            // Formulario corporativo -> WhatsApp directo
+            const contactForm = document.getElementById('contact-form');
+            const feedback = document.getElementById('form-feedback');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nombre = document.getElementById('c-nombre').value.trim();
+                const tel = document.getElementById('c-telefono').value.trim();
+                const prop = document.getElementById('c-propiedad').value;
+                const msg = document.getElementById('c-mensaje').value.trim();
+
+                const texto = `Hola Gina, soy ${nombre} (Tel: ${tel}). Consulta por: ${prop}. Detalle: ${msg}`;
+                const link = document.getElementById('form-wa');
+                link.href = `https://wa.me/5492302457818?text=${encodeURIComponent(texto)}`;
+                feedback.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
